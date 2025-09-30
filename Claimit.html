@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faith-Based "Name It & Claim It" Practice</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { 
+            font-family: 'Inter', sans-serif; 
+            box-sizing: border-box;
+        }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-shadow { box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .step-card { transition: all 0.3s ease; }
+        .step-card:hover { transform: translateY(-2px); }
+        .active-step { background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); }
+        
+        /* Mobile Optimizations */
+        @media (max-width: 768px) {
+            .mobile-stack { flex-direction: column !important; }
+            .mobile-full { width: 100% !important; }
+            .mobile-text-sm { font-size: 0.875rem !important; }
+            .mobile-p-4 { padding: 1rem !important; }
+            .mobile-gap-2 { gap: 0.5rem !important; }
+            .mobile-mb-4 { margin-bottom: 1rem !important; }
+            .mobile-text-center { text-align: center !important; }
+            .mobile-px-2 { padding-left: 0.5rem !important; padding-right: 0.5rem !important; }
+        }
+        
+        /* Daily Verse Styles */
+        .verse-card {
+            background: linear-gradient(135deg, #fef7cd 0%, #fbbf24 100%);
+            border: 2px solid #f59e0b;
+            animation: gentle-glow 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes gentle-glow {
+            0% { box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3); }
+            100% { box-shadow: 0 8px 25px rgba(245, 158, 11, 0.5); }
+        }
+        
+        .verse-text {
+            font-style: italic;
+            line-height: 1.6;
+        }
+        
+        /* Touch-friendly buttons */
+        @media (max-width: 768px) {
+            button {
+                min-height: 44px;
+                min-width: 44px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <div class="gradient-bg text-white py-6 mobile-p-4">
+        <div class="max-w-6xl mx-auto px-4 mobile-px-2">
+            <h1 class="text-3xl md:text-4xl font-bold text-center mb-2">🌟 Faith-Based "Name It & Claim It" Practice</h1>
+            <p class="text-lg md:text-xl text-center opacity-90">A prayer-based, Biblical manifestation practice</p>
+        </div>
+    </div>
+
+    <!-- Daily Verse Section -->
+    <div class="max-w-6xl mx-auto px-4 mobile-px-2 py-4">
+        <div id="daily-verse" class="verse-card rounded-xl p-4 md:p-6 mb-6 text-center">
+            <!-- Daily verse will be populated by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="max-w-6xl mx-auto px-4 mobile-px-2 py-4">
+        <div class="flex flex-wrap gap-2 md:gap-4 justify-center mb-6 mobile-gap-2">
+            <button onclick="showSection('practice')" class="nav-btn bg-blue-600 text-white px-4 md:px-6 py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors ring-2 ring-white mobile-text-sm">
+                🌟 6-Step Practice
+            </button>
+            <button onclick="showSection('tracker')" class="nav-btn bg-green-600 text-white px-4 md:px-6 py-3 rounded-lg font-medium hover:bg-green-700 transition-colors mobile-text-sm">
+                📝 Multi-Request Tracker
+            </button>
+            <button onclick="showSection('answered')" class="nav-btn bg-purple-600 text-white px-4 md:px-6 py-3 rounded-lg font-medium hover:bg-purple-700 transition-colors mobile-text-sm">
+                🎉 Answered Prayers Log
+            </button>
+            <button onclick="showSection('journal')" class="nav-btn bg-orange-600 text-white px-4 md:px-6 py-3 rounded-lg font-medium hover:bg-orange-700 transition-colors mobile-text-sm">
+                📔 Daily Journal
+            </button>
+        </div>
+
+        <!-- 6-Step Practice Section -->
+        <div id="practice-section" class="section">
+            <div class="bg-white rounded-xl card-shadow p-4 md:p-8 mb-6 md:mb-8">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4 md:mb-6 text-center">🌟 The 6-Step Faith Practice</h2>
+                
+                <!-- Current Step Display -->
+                <div class="text-center mb-6 md:mb-8">
+                    <div class="inline-block bg-blue-100 px-4 md:px-6 py-2 md:py-3 rounded-full">
+                        <span class="text-base md:text-lg font-medium text-blue-800">Current Step: <span id="current-step">1</span></span>
+                    </div>
+                    <div class="mt-4">
+                        <button onclick="changeStep(-1)" class="bg-gray-200 hover:bg-gray-300 px-3 md:px-4 py-2 rounded-l-lg mobile-text-sm">← Previous</button>
+                        <button onclick="changeStep(1)" class="bg-gray-200 hover:bg-gray-300 px-3 md:px-4 py-2 rounded-r-lg mobile-text-sm">Next →</button>
+                    </div>
+                </div>
+
+                <!-- Step Cards -->
+                <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6" id="step-cards">
+                    <!-- Step cards will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Current Step Detail -->
+            <div id="step-detail" class="bg-white rounded-xl card-shadow p-4 md:p-8 mb-6 md:mb-8">
+                <!-- Step detail content will be populated by JavaScript -->
+            </div>
+
+            <!-- Today's Practice Entry -->
+            <div id="todays-practice" class="bg-gradient-to-br from-purple-50 to-indigo-50 rounded-xl p-4 md:p-8 mb-6 md:mb-8">
+                <h3 class="text-xl md:text-2xl font-bold text-purple-800 mb-4 md:mb-6 text-center">📝 Today's Practice Entry</h3>
+                <p class="text-center text-purple-600 mb-4 text-sm md:text-base">Complete your 6-step practice here - it will be saved to your journal automatically!</p>
+                
+                <div id="practice-form" class="space-y-4">
+                    <!-- Practice form will be populated by JavaScript -->
+                </div>
+                
+                <div class="text-center mt-6">
+                    <button onclick="saveTodaysPractice()" class="bg-purple-600 hover:bg-purple-700 text-white px-6 md:px-8 py-3 rounded-lg font-medium mobile-full">
+                        💾 Save Today's Practice to Journal
+                    </button>
+                </div>
+            </div>
+
+            <!-- Daily Routine Guide -->
+            <div class="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-xl p-4 md:p-8">
+                <h3 class="text-xl md:text-2xl font-bold text-orange-800 mb-4 md:mb-6 text-center">✨ Daily Routine Example</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+                    <div class="bg-white rounded-lg p-4 md:p-6">
+                        <h4 class="font-semibold text-orange-700 mb-3">🌅 Morning</h4>
+                        <p class="text-sm text-gray-600">Name it + Scripture + short prayer</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 md:p-6">
+                        <h4 class="font-semibold text-orange-700 mb-3">☀️ Daytime</h4>
+                        <p class="text-sm text-gray-600">Whenever doubt comes, speak your faith-based affirmation</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 md:p-6">
+                        <h4 class="font-semibold text-orange-700 mb-3">🌙 Night</h4>
+                        <p class="text-sm text-gray-600">Visualize it as already done, thank God, and rest in peace</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Multi-Request Tracker Section -->
+        <div id="tracker-section" class="section hidden">
+            <div class="bg-white rounded-xl card-shadow p-4 md:p-8">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4 md:mb-6 text-center">🌱 Multi-Request Prayer Tracker</h2>
+                <p class="text-center text-gray-600 mb-4 md:mb-6 mobile-text-sm">Track multiple ongoing prayers with cycling journal entries</p>
+                
+                <div class="mb-4 md:mb-6">
+                    <button onclick="addNewRequest()" class="bg-green-600 hover:bg-green-700 text-white px-4 md:px-6 py-3 rounded-lg font-medium mobile-full mobile-text-sm">
+                        ➕ Add New Prayer Request
+                    </button>
+                </div>
+
+                <!-- Active Requests Summary -->
+                <div id="active-requests-summary" class="mb-6 md:mb-8">
+                    <!-- Summary will be populated by JavaScript -->
+                </div>
+
+                <div id="prayer-requests" class="space-y-4 md:space-y-6">
+                    <!-- Prayer requests will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Answered Prayers Log Section -->
+        <div id="answered-section" class="section hidden">
+            <div class="bg-white rounded-xl card-shadow p-4 md:p-8">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4 md:mb-6 text-center">🎉 Answered Prayers Log</h2>
+                <p class="text-center text-gray-600 mb-4 md:mb-6 mobile-text-sm">Celebrate and record God's faithfulness</p>
+                
+                <div id="answered-prayers" class="space-y-4 md:space-y-6">
+                    <!-- Answered prayers will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Daily Journal Section -->
+        <div id="journal-section" class="section hidden">
+            <div class="bg-white rounded-xl card-shadow p-4 md:p-8">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4 md:mb-6 text-center">📔 Daily Journal - Your Practice History</h2>
+                <p class="text-center text-gray-600 mb-4 md:mb-6 mobile-text-sm">Review your daily 6-step practice entries and track your faith journey</p>
+                
+                <div class="mb-4 md:mb-6 flex flex-col md:flex-row gap-4 items-start md:items-center justify-between mobile-stack">
+                    <div class="flex flex-col md:flex-row items-start md:items-center gap-2 md:gap-4 mobile-full">
+                        <div class="flex flex-col md:flex-row items-start md:items-center gap-2 mobile-full">
+                            <label class="text-sm font-medium text-gray-700 mobile-text-sm">📅 View entries from:</label>
+                            <select onchange="filterJournalByDate(this.value)" class="border border-gray-300 rounded-lg px-3 py-2 text-sm mobile-full">
+                                <option value="all">All Dates</option>
+                                <option value="today">Today</option>
+                                <option value="week">This Week</option>
+                                <option value="month">This Month</option>
+                            </select>
+                        </div>
+                        
+                        <div class="flex items-center gap-1 md:gap-2 mobile-full mobile-text-center">
+                            <button onclick="navigateJournalDate(-1)" class="bg-gray-200 hover:bg-gray-300 px-2 md:px-3 py-2 rounded-l-lg text-sm mobile-text-sm">← Prev</button>
+                            <span id="current-journal-date" class="px-2 md:px-4 py-2 bg-gray-100 text-sm font-medium mobile-text-sm">Today</span>
+                            <button onclick="navigateJournalDate(1)" class="bg-gray-200 hover:bg-gray-300 px-2 md:px-3 py-2 rounded-r-lg text-sm mobile-text-sm">Next →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="journal-entries" class="space-y-4 md:space-y-6">
+                    <!-- Journal entries will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Daily Bible Verses for Motivation
+        const dailyVerses = [
+            {
+                verse: "Matthew 17:20",
+                text: "Truly I tell you, if you have faith as small as a mustard seed, you can say to this mountain, 'Move from here to there,' and it will move. Nothing will be impossible for you."
+            },
+            {
+                verse: "Philippians 4:19",
+                text: "And my God will meet all your needs according to the riches of his glory in Christ Jesus."
+            },
+            {
+                verse: "Mark 11:24",
+                text: "Therefore I tell you, whatever you ask for in prayer, believe that you have received it, and it will be yours."
+            },
+            {
+                verse: "Jeremiah 29:11",
+                text: "For I know the plans I have for you, declares the Lord, plans to prosper you and not to harm you, to give you hope and a future."
+            },
+            {
+                verse: "Romans 8:28",
+                text: "And we know that in all things God works for the good of those who love him, who have been called according to his purpose."
+            },
+            {
+                verse: "Isaiah 55:11",
+                text: "So is my word that goes out from my mouth: It will not return to me empty, but will accomplish what I desire and achieve the purpose for which I sent it."
+            },
+            {
+                verse: "Hebrews 11:1",
+                text: "Now faith is confidence in what we hope for and assurance about what we do not see."
+            },
+            {
+                verse: "Proverbs 3:5-6",
+                text: "Trust in the Lord with all your heart and lean not on your own understanding; in all your ways submit to him, and he will make your paths straight."
+            },
+            {
+                verse: "Isaiah 40:31",
+                text: "But those who hope in the Lord will renew their strength. They will soar on wings like eagles; they will run and not grow weary, they will walk and not be faint."
+            },
+            {
+                verse: "2 Corinthians 5:7",
+                text: "For we live by faith, not by sight."
+            },
+            {
+                verse: "James 1:6",
+                text: "But when you ask, you must believe and not doubt, because the one who doubts is like a wave of the sea, blown and tossed by the wind."
+            },
+            {
+                verse: "1 John 5:14-15",
+                text: "This is the confidence we have in approaching God: that if we ask anything according to his will, he hears us. And if we know that he hears us—whatever we ask—we know that we have what we asked of him."
+            },
+            {
+                verse: "Matthew 21:22",
+                text: "If you believe, you will receive whatever you ask for in prayer."
+            },
+            {
+                verse: "Psalm 37:4",
+                text: "Take delight in the Lord, and he will give you the desires of your heart."
+            },
+            {
+                verse: "Ephesians 3:20",
+                text: "Now to him who is able to do immeasurably more than all we ask or imagine, according to his power that is at work within us."
+            },
+            {
+                verse: "Joshua 1:9",
+                text: "Have I not commanded you? Be strong and courageous. Do not be afraid; do not be discouraged, for the Lord your God will be with you wherever you go."
+            },
+            {
+                verse: "Psalm 23:1",
+                text: "The Lord is my shepherd, I lack nothing."
+            },
+            {
+                verse: "Romans 8:31",
+                text: "What, then, shall we say in response to these things? If God is for us, who can be against us?"
+            },
+            {
+                verse: "Isaiah 41:10",
+                text: "So do not fear, for I am with you; do not be dismayed, for I am your God. I will strengthen you and help you; I will uphold you with my righteous right hand."
+            },
+            {
+                verse: "Psalm 46:10",
+                text: "Be still, and know that I am God; I will be exalted among the nations, I will be exalted in the earth."
+            },
+            {
+                verse: "Matthew 6:26",
+                text: "Look at the birds of the air; they do not sow or reap or store away in barns, and yet your heavenly Father feeds them. Are you not much more valuable than they?"
+            },
+            {
+                verse: "Psalm 118:24",
+                text: "This is the day the Lord has made; we will rejoice and be glad in it."
+            },
+            {
+                verse: "2 Timothy 1:7",
+                text: "For God has not given us a spirit of fear, but of power, love and sound mind."
+            },
+            {
+                verse: "Psalm 27:14",
+                text: "Wait for the Lord; be strong and take heart and wait for the Lord."
+            },
+            {
+                verse: "Isaiah 26:3",
+                text: "You will keep in perfect peace those whose minds are steadfast, because they trust in you."
+            },
+            {
+                verse: "Galatians 6:9",
+                text: "Let us not become weary in doing good, for at the proper time we will reap a harvest if we do not give up."
+            },
+            {
+                verse: "Psalm 34:8",
+                text: "Taste and see that the Lord is good; blessed is the one who takes refuge in him."
+            },
+            {
+                verse: "1 Peter 5:7",
+                text: "Cast all your anxiety on him because he cares for you."
+            },
+            {
+                verse: "Habakkuk 2:3",
+                text: "For the revelation awaits an appointed time; it speaks of the end and will not prove false. Though it linger, wait for it; it will certainly come and will not delay."
+            },
+            {
+                verse: "Psalm 145:18",
+                text: "The Lord is near to all who call on him, to all who call on him in truth."
+            }
+        ];
+
+        // Faith-Based "Name It & Claim It" Practice Steps
+        const practiceSteps = [
+            {
+                step: 1,
+                title: "Name It in Faith",
+                emoji: "🙏",
+                verse: "Matthew 7:7",
+                scripture: "Ask, and it will be given to you…",
+                prayer: "Lord, this is the desire of my heart. If it aligns with Your will and purpose, I claim it by faith in Jesus' name.",
+                instruction: "Be clear about what you desire. Instead of just 'deciding,' take it to God.",
+                color: "bg-blue-100 border-blue-300"
+            },
+            {
+                step: 2,
+                title: "Find the Word (Anchor in Scripture)",
+                emoji: "📖",
+                verse: "Various",
+                scripture: "Match your desire with a Biblical promise",
+                prayer: "This transforms the request from 'wishful thinking' to standing on God's promises.",
+                instruction: "Examples: Financial provision → Philippians 4:19, Peace → John 14:27, Healing → Isaiah 53:5",
+                color: "bg-green-100 border-green-300"
+            },
+            {
+                step: 3,
+                title: "Visualize with Thanksgiving",
+                emoji: "🌟",
+                verse: "Mark 11:24",
+                scripture: "Whatever you ask for in prayer, believe that you have received it, and it will be yours.",
+                prayer: "Thank You, Lord, that I already see this promise coming to life. I walk in it with joy.",
+                instruction: "See yourself already walking in that blessing. Instead of visualizing as 'mental energy,' do it as faith in action.",
+                color: "bg-purple-100 border-purple-300"
+            },
+            {
+                step: 4,
+                title: "Speak It Out Loud",
+                emoji: "🗣️",
+                verse: "Proverbs 18:21",
+                scripture: "The power of life and death is in the tongue.",
+                prayer: "I am provided for, because my God supplies all my needs.",
+                instruction: "Declare it daily with faith-filled words. These are confessions of faith, not just affirmations.",
+                color: "bg-yellow-100 border-yellow-300"
+            },
+            {
+                step: 5,
+                title: "Release & Trust",
+                emoji: "🤲",
+                verse: "Psalm 37:5",
+                scripture: "Commit your way to the Lord; trust in Him, and He will act.",
+                prayer: "Lord, I release this into Your hands. I expect good because You are faithful.",
+                instruction: "Anchor expectancy in trusting God's timing. Every day you're 're-signing the handover slip.'",
+                color: "bg-indigo-100 border-indigo-300"
+            },
+            {
+                step: 6,
+                title: "Testify When It Happens",
+                emoji: "🎉",
+                verse: "Revelation 12:11",
+                scripture: "They overcame… by the word of their testimony.",
+                prayer: "When the blessing manifests, share it as God's work in your life.",
+                instruction: "Instead of crediting the 'universe,' you glorify God and build faith for others.",
+                color: "bg-pink-100 border-pink-300"
+            }
+        ];
+
+        let currentStep = 1;
+        let prayerRequests = JSON.parse(localStorage.getItem('prayerRequests')) || [];
+        let answeredPrayers = JSON.parse(localStorage.getItem('answeredPrayers')) || [];
+        let journalEntries = JSON.parse(localStorage.getItem('journalEntries')) || [];
+        let currentJournalDate = new Date();
+        let journalFilter = 'all';
+
+        // Initialize app
+        function init() {
+            renderDailyVerse();
+            renderStepCards();
+            renderStepDetail();
+            renderActiveRequestsSummary();
+            renderPrayerRequests();
+            renderAnsweredPrayers();
+            renderJournalEntries();
+        }
+
+        // Daily Verse Functions
+        function renderDailyVerse() {
+            const container = document.getElementById('daily-verse');
+            const today = new Date();
+            const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / 1000 / 60 / 60 / 24);
+            const verseIndex = dayOfYear % dailyVerses.length;
+            const todaysVerse = dailyVerses[verseIndex];
+            
+            container.innerHTML = `
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-lg md:text-xl font-bold text-yellow-800">✨ Today's Verse</h3>
+                    <button onclick="getNewVerse()" class="bg-yellow-600 hover:bg-yellow-700 text-white px-3 py-1 rounded text-sm">
+                        🔄 New Verse
+                    </button>
+                </div>
+                <p class="verse-text text-gray-800 text-sm md:text-base mb-3">"${todaysVerse.text}"</p>
+                <p class="font-semibold text-yellow-800 text-sm md:text-base">— ${todaysVerse.verse}</p>
+            `;
+        }
+
+        function getNewVerse() {
+            const randomIndex = Math.floor(Math.random() * dailyVerses.length);
+            const randomVerse = dailyVerses[randomIndex];
+            const container = document.getElementById('daily-verse');
+            
+            container.innerHTML = `
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-lg md:text-xl font-bold text-yellow-800">✨ Inspiration Verse</h3>
+                    <button onclick="getNewVerse()" class="bg-yellow-600 hover:bg-yellow-700 text-white px-3 py-1 rounded text-sm">
+                        🔄 New Verse
+                    </button>
+                </div>
+                <p class="verse-text text-gray-800 text-sm md:text-base mb-3">"${randomVerse.text}"</p>
+                <p class="font-semibold text-yellow-800 text-sm md:text-base">— ${randomVerse.verse}</p>
+            `;
+        }
+
+        // Navigation
+        function showSection(section) {
+            document.querySelectorAll('.section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(section + '-section').classList.remove('hidden');
+            
+            // Update nav button styles
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-white');
+            });
+            event.target.classList.add('ring-2', 'ring-white');
+        }
+
+        // Step navigation
+        function changeStep(direction) {
+            currentStep += direction;
+            if (currentStep > 6) currentStep = 1;
+            if (currentStep < 1) currentStep = 6;
+            
+            document.getElementById('current-step').textContent = currentStep;
+            renderStepCards();
+            renderStepDetail();
+        }
+
+        // Render step cards
+        function renderStepCards() {
+            const container = document.getElementById('step-cards');
+            container.innerHTML = practiceSteps.map(step => `
+                <div class="step-card ${step.color} ${step.step === currentStep ? 'active-step ring-2 ring-blue-400' : ''} border-2 rounded-lg p-3 md:p-4 cursor-pointer" onclick="selectStep(${step.step})">
+                    <div class="text-xl md:text-2xl mb-2">${step.emoji}</div>
+                    <div class="font-semibold text-gray-800 text-sm md:text-base">Step ${step.step}</div>
+                    <div class="text-xs md:text-sm text-gray-600 mt-1">${step.title}</div>
+                </div>
+            `).join('');
+        }
+
+        // Select step
+        function selectStep(step) {
+            currentStep = step;
+            document.getElementById('current-step').textContent = currentStep;
+            renderStepCards();
+            renderStepDetail();
+        }
+
+        // Render step detail
+        function renderStepDetail() {
+            const step = practiceSteps[currentStep - 1];
+            const container = document.getElementById('step-detail');
+            
+            container.innerHTML = `
+                <div class="text-center mb-6 md:mb-8">
+                    <div class="text-3xl md:text-4xl mb-4">${step.emoji}</div>
+                    <h3 class="text-xl md:text-2xl font-bold text-gray-800 mb-2">Step ${step.step} - ${step.title}</h3>
+                    <p class="text-gray-600 max-w-2xl mx-auto text-sm md:text-base">${step.instruction}</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
+                    <div class="bg-blue-50 rounded-lg p-4 md:p-6">
+                        <h4 class="text-base md:text-lg font-semibold text-blue-800 mb-3">📖 Scripture Foundation</h4>
+                        <p class="font-medium text-blue-900 mb-2 text-sm md:text-base">${step.verse}</p>
+                        <p class="text-blue-700 italic text-sm md:text-base">"${step.scripture}"</p>
+                    </div>
+                    
+                    <div class="bg-green-50 rounded-lg p-4 md:p-6">
+                        <h4 class="text-base md:text-lg font-semibold text-green-800 mb-3">🙏 Prayer/Declaration</h4>
+                        <p class="text-green-700 italic text-sm md:text-base">"${step.prayer}"</p>
+                        <div class="mt-4">
+                            <textarea placeholder="Write your personal prayer or declaration here..." class="w-full p-3 border border-green-200 rounded-lg resize-none text-sm" rows="3"></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                ${currentStep === 5 ? `
+                    <div class="mt-6 md:mt-8 bg-indigo-50 rounded-lg p-4 md:p-6">
+                        <h4 class="text-base md:text-lg font-semibold text-indigo-800 mb-3">🕰️ Release & Trust Examples</h4>
+                        <div class="space-y-3 text-sm text-indigo-700">
+                            <p><strong>Day 1:</strong> "Lord, I trust You with my career breakthrough. I release it and believe You will act."</p>
+                            <p><strong>Day 15:</strong> "Father, I don't see it yet, but I still release my career into Your hands. I trust Your timing."</p>
+                            <p><strong>Day 60:</strong> "Lord, though I wait, I know You are faithful. I release this again today and choose peace."</p>
+                        </div>
+                    </div>
+                ` : ''}
+                
+                <div class="mt-6 md:mt-8 text-center">
+                    <button onclick="completeStep()" class="bg-green-600 hover:bg-green-700 text-white px-6 md:px-8 py-3 rounded-lg font-medium mobile-full">
+                        ✅ Complete Step ${step.step}
+                    </button>
+                </div>
+            `;
+            
+            renderTodaysPracticeForm();
+        }
+
+        // Render today's practice form
+        function renderTodaysPracticeForm() {
+            const container = document.getElementById('practice-form');
+            const today = new Date().toLocaleDateString();
+            
+            // Check if there's already an entry for today
+            const todaysEntry = journalEntries.find(entry => entry.date === today && entry.type === 'practice');
+            
+            container.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-purple-700 mb-1">🙏 Step 1: Name It in Faith</label>
+                        <textarea id="practice-name-it" class="w-full p-3 border border-purple-200 rounded-lg resize-none text-sm" rows="2" placeholder="What am I asking God for today?">${todaysEntry ? todaysEntry.nameIt : ''}</textarea>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-purple-700 mb-1">📖 Step 2: Scripture Anchor</label>
+                        <input id="practice-scripture" type="text" class="w-full p-3 border border-purple-200 rounded-lg text-sm" placeholder="Bible verse that supports this" value="${todaysEntry ? todaysEntry.scriptureAnchor : ''}">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-purple-700 mb-1">🌟 Step 3: Visualize with Thanksgiving</label>
+                        <textarea id="practice-visualization" class="w-full p-3 border border-purple-200 rounded-lg resize-none text-sm" rows="2" placeholder="Thank You Lord that I can already see...">${todaysEntry ? todaysEntry.visualization : ''}</textarea>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-purple-700 mb-1">🗣️ Step 4: Speak It Out Loud</label>
+                        <textarea id="practice-declaration" class="w-full p-3 border border-purple-200 rounded-lg resize-none text-sm" rows="2" placeholder="I declare in Jesus' name...">${todaysEntry ? todaysEntry.declaration : ''}</textarea>
+                    </div>
+                    
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-purple-700 mb-1">🤲 Step 5: Release & Trust</label>
+                        <textarea id="practice-release" class="w-full p-3 border border-purple-200 rounded-lg resize-none text-sm" rows="2" placeholder="Lord, I release this into Your hands and trust Your timing...">${todaysEntry ? todaysEntry.releaseAndTrust : ''}</textarea>
+                    </div>
+                    
+                    <div class="md:col-span-2 bg-yellow-50 rounded-lg p-4">
+                        <label class="block text-sm font-medium text-yellow-700 mb-1">🎉 Step 6: Testimony Space (for when it happens!)</label>
+                        <textarea id="practice-testimony" class="w-full p-3 border border-yellow-200 rounded-lg resize-none text-sm" rows="2" placeholder="God answered by... (fill this when the blessing manifests)">${todaysEntry ? todaysEntry.testimony : ''}</textarea>
+                    </div>
+                </div>
+                
+                ${todaysEntry ? `
+                    <div class="bg-green-50 border border-green-200 rounded-lg p-4 text-center">
+                        <p class="text-green-700 font-medium">✅ You already have a practice entry for today!</p>
+                        <p class="text-green-600 text-sm">You can update it above and save changes.</p>
+                    </div>
+                ` : ''}
+            `;
+        }
+
+        // Save today's practice to journal
+        function saveTodaysPractice() {
+            const today = new Date().toLocaleDateString();
+            
+            const practiceData = {
+                nameIt: document.getElementById('practice-name-it').value,
+                scriptureAnchor: document.getElementById('practice-scripture').value,
+                visualization: document.getElementById('practice-visualization').value,
+                declaration: document.getElementById('practice-declaration').value,
+                releaseAndTrust: document.getElementById('practice-release').value,
+                testimony: document.getElementById('practice-testimony').value
+            };
+            
+            // Validate that at least Step 1 is filled
+            if (!practiceData.nameIt.trim()) {
+                alert('Please fill in Step 1 (Name It in Faith) before saving.');
+                return;
+            }
+            
+            // Check if entry already exists for today
+            const existingEntryIndex = journalEntries.findIndex(entry => 
+                entry.date === today && entry.type === 'practice'
+            );
+            
+            if (existingEntryIndex !== -1) {
+                // Update existing entry
+                journalEntries[existingEntryIndex] = {
+                    ...journalEntries[existingEntryIndex],
+                    ...practiceData
+                };
+                alert('✅ Updated today\'s practice entry in your journal!');
+            } else {
+                // Create new entry
+                const newEntry = {
+                    id: Date.now(),
+                    date: today,
+                    type: 'practice',
+                    title: 'Daily 6-Step Practice',
+                    ...practiceData,
+                    waitingReflections: {
+                        feelings: '',
+                        doubtsOrPeace: '',
+                        godsReminders: ''
+                    }
+                };
+                
+                journalEntries.unshift(newEntry);
+                alert('🎉 Saved today\'s practice to your journal! You can review it anytime in the Daily Journal section.');
+            }
+            
+            // Auto-create or update prayer request based on Step 1
+            createOrUpdatePrayerRequest(practiceData.nameIt, practiceData.scriptureAnchor);
+            
+            saveJournalEntries();
+            renderTodaysPracticeForm(); // Refresh to show updated status
+            renderActiveRequestsSummary(); // Update prayer tracker
+        }
+        
+        // Auto-create prayer request from Step 1
+        function createOrUpdatePrayerRequest(nameIt, scriptureAnchor) {
+            if (!nameIt.trim()) return;
+            
+            // Check if there's already a prayer request with this title
+            let existingRequest = prayerRequests.find(r => 
+                r.title.toLowerCase() === nameIt.trim().toLowerCase() && !r.answered
+            );
+            
+            if (existingRequest) {
+                // Update existing request
+                existingRequest.request = nameIt;
+                if (scriptureAnchor) {
+                    existingRequest.scriptureAnchor = scriptureAnchor;
+                }
+                existingRequest.lastJournaled = new Date().toLocaleDateString();
+            } else {
+                // Create new prayer request
+                const newRequest = {
+                    id: Date.now(),
+                    dateStarted: new Date().toLocaleDateString(),
+                    lastJournaled: new Date().toLocaleDateString(),
+                    title: nameIt.trim(),
+                    request: nameIt,
+                    scriptureAnchor: scriptureAnchor || '',
+                    visualization: '',
+                    declaration: '',
+                    releaseNotes: [],
+                    answered: false,
+                    answeredDate: '',
+                    testimony: ''
+                };
+                
+                prayerRequests.unshift(newRequest);
+            }
+            
+            savePrayerRequests();
+        }
+
+        // Complete step
+        function completeStep() {
+            alert(`🎉 Step ${currentStep} completed! Moving to the next step in your faith journey.`);
+            if (currentStep < 6) {
+                changeStep(1);
+            } else {
+                alert('🔄 All 6 steps complete! This is a continuous practice - start again with Step 1 for new requests or deepen existing ones.');
+                currentStep = 1;
+                document.getElementById('current-step').textContent = currentStep;
+                renderStepCards();
+                renderStepDetail();
+            }
+        }
+
+        // Multi-Request Tracker functions
+        function addNewRequest() {
+            const request = {
+                id: Date.now(),
+                dateStarted: new Date().toLocaleDateString(),
+                lastJournaled: '',
+                title: '',
+                request: '',
+                scriptureAnchor: '',
+                visualization: '',
+                declaration: '',
+                releaseNotes: [],
+                answered: false,
+                answeredDate: '',
+                testimony: ''
+            };
+            
+            prayerRequests.unshift(request);
+            savePrayerRequests();
+            renderActiveRequestsSummary();
+            renderPrayerRequests();
+        }
+
+        function renderActiveRequestsSummary() {
+            const container = document.getElementById('active-requests-summary');
+            const activeRequests = prayerRequests.filter(r => !r.answered);
+            
+            if (activeRequests.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-gray-50 rounded-lg p-4 md:p-6 text-center">
+                        <p class="text-gray-600 text-sm md:text-base">No active prayer requests. Add your first request to begin!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = `
+                <div class="bg-blue-50 rounded-lg p-4 md:p-6">
+                    <h3 class="text-base md:text-lg font-semibold text-blue-800 mb-4">📋 Active Prayer Requests Summary</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
+                        ${activeRequests.map((request, index) => `
+                            <div class="bg-white rounded-lg p-3 md:p-4 border border-blue-200">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="font-medium text-blue-800 text-sm md:text-base">Request ${String.fromCharCode(65 + index)}</span>
+                                    <span class="text-xs text-gray-500">Started: ${request.dateStarted}</span>
+                                </div>
+                                <p class="text-sm text-gray-700 mb-2">${request.title || 'Untitled Request'}</p>
+                                <p class="text-xs text-blue-600">Last Journaled: ${request.lastJournaled || 'Never'}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderPrayerRequests() {
+            const container = document.getElementById('prayer-requests');
+            const activeRequests = prayerRequests.filter(r => !r.answered);
+            
+            if (activeRequests.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 md:py-12 text-gray-500">
+                        <div class="text-3xl md:text-4xl mb-4">🙏</div>
+                        <p class="text-base md:text-lg">No active prayer requests yet. Click "Add New Prayer Request" to begin!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = activeRequests.map(request => `
+                <div class="border border-gray-200 rounded-lg p-4 md:p-6 bg-white">
+                    <div class="flex flex-col md:flex-row justify-between items-start mb-4 gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xl md:text-2xl">🙏</span>
+                            <span class="text-sm text-gray-500">Started: ${request.dateStarted}</span>
+                        </div>
+                        <div class="flex gap-2 mobile-full">
+                            <button onclick="markAnswered(${request.id})" class="bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded text-sm mobile-full">Mark Answered</button>
+                            <button onclick="deleteRequest(${request.id})" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-sm">Delete</button>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">🎯 Request Title</label>
+                            <input onchange="updateRequest(${request.id}, 'title', this.value)" type="text" class="w-full p-2 border border-gray-300 rounded text-sm" placeholder="Brief title for this request" value="${request.title}">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">📅 Last Journaled</label>
+                            <input type="text" class="w-full p-2 border border-gray-300 rounded bg-gray-50 text-sm" value="${request.lastJournaled || 'Never'}" readonly>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">🙏 My Prayer Request</label>
+                            <textarea onchange="updateRequest(${request.id}, 'request', this.value)" class="w-full p-2 border border-gray-300 rounded resize-none text-sm" rows="2" placeholder="What am I asking God for?">${request.request}</textarea>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">📖 Scripture Anchor</label>
+                            <input onchange="updateRequest(${request.id}, 'scriptureAnchor', this.value)" type="text" class="w-full p-2 border border-gray-300 rounded text-sm" placeholder="Bible verse that supports this request" value="${request.scriptureAnchor}">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">🌟 Visualization with Thanksgiving</label>
+                            <textarea onchange="updateRequest(${request.id}, 'visualization', this.value)" class="w-full p-2 border border-gray-300 rounded resize-none text-sm" rows="2" placeholder="Thank You Lord that...">${request.visualization}</textarea>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">🗣️ Faith Declaration</label>
+                            <textarea onchange="updateRequest(${request.id}, 'declaration', this.value)" class="w-full p-2 border border-gray-300 rounded resize-none text-sm" rows="2" placeholder="I declare in Jesus' name...">${request.declaration}</textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <button onclick="addReleaseNote(${request.id})" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded text-sm mobile-full mobile-mb-4">
+                            🤲 Add Release & Trust Note
+                        </button>
+                        ${request.releaseNotes.length > 0 ? `
+                            <div class="mt-3 space-y-2">
+                                ${request.releaseNotes.slice(-3).map(note => `
+                                    <div class="bg-indigo-50 p-2 rounded text-sm">
+                                        <span class="text-indigo-600 font-medium">${note.date}:</span>
+                                        <span class="text-indigo-800">${note.text}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateRequest(id, field, value) {
+            const request = prayerRequests.find(r => r.id === id);
+            if (request) {
+                request[field] = value;
+                savePrayerRequests();
+                renderActiveRequestsSummary();
+            }
+        }
+
+        function markAnswered(id) {
+            const request = prayerRequests.find(r => r.id === id);
+            if (request) {
+                const testimony = prompt('🎉 Praise God! How did He answer this prayer?');
+                if (testimony) {
+                    request.answered = true;
+                    request.answeredDate = new Date().toLocaleDateString();
+                    request.testimony = testimony;
+                    
+                    // Move to answered prayers
+                    answeredPrayers.unshift(request);
+                    saveAnsweredPrayers();
+                    
+                    savePrayerRequests();
+                    renderActiveRequestsSummary();
+                    renderPrayerRequests();
+                    renderAnsweredPrayers();
+                }
+            }
+        }
+
+        function deleteRequest(id) {
+            if (confirm('Are you sure you want to delete this prayer request?')) {
+                prayerRequests = prayerRequests.filter(r => r.id !== id);
+                savePrayerRequests();
+                renderActiveRequestsSummary();
+                renderPrayerRequests();
+            }
+        }
+
+        function addReleaseNote(id) {
+            const note = prompt('🤲 How are you releasing and trusting God with this request today?');
+            if (note) {
+                const request = prayerRequests.find(r => r.id === id);
+                if (request) {
+                    request.releaseNotes.push({
+                        date: new Date().toLocaleDateString(),
+                        text: note
+                    });
+                    savePrayerRequests();
+                    renderPrayerRequests();
+                }
+            }
+        }
+
+        function savePrayerRequests() {
+            localStorage.setItem('prayerRequests', JSON.stringify(prayerRequests));
+        }
+
+        // Answered Prayers functions
+        function renderAnsweredPrayers() {
+            const container = document.getElementById('answered-prayers');
+            
+            if (answeredPrayers.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 md:py-12 text-gray-500">
+                        <div class="text-3xl md:text-4xl mb-4">🎉</div>
+                        <p class="text-base md:text-lg">No answered prayers recorded yet. When God answers, they'll appear here!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = answeredPrayers.map(prayer => `
+                <div class="border border-green-300 rounded-lg p-4 md:p-6 bg-green-50">
+                    <div class="flex flex-col md:flex-row justify-between items-start mb-4 gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xl md:text-2xl">🎉</span>
+                            <div>
+                                <div class="font-semibold text-green-800 text-sm md:text-base">${prayer.title || 'Answered Prayer'}</div>
+                                <div class="text-sm text-green-600">Answered: ${prayer.answeredDate}</div>
+                            </div>
+                        </div>
+                        <button onclick="deleteAnsweredPrayer(${prayer.id})" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-sm">Delete</button>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-sm font-medium text-green-700 mb-1">🙏 Original Request</label>
+                            <p class="text-sm text-green-800 bg-white p-2 rounded">${prayer.request}</p>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-green-700 mb-1">📖 Scripture Anchor</label>
+                            <p class="text-sm text-green-800 bg-white p-2 rounded">${prayer.scriptureAnchor}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-4">
+                        <label class="block text-sm font-medium text-green-700 mb-2">🎉 Testimony & Praise</label>
+                        <p class="text-green-800 italic text-sm md:text-base">"${prayer.testimony}"</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function deleteAnsweredPrayer(id) {
+            if (confirm('Are you sure you want to delete this answered prayer testimony?')) {
+                answeredPrayers = answeredPrayers.filter(p => p.id !== id);
+                saveAnsweredPrayers();
+                renderAnsweredPrayers();
+            }
+        }
+
+        function saveAnsweredPrayers() {
+            localStorage.setItem('answeredPrayers', JSON.stringify(answeredPrayers));
+        }
+
+        // Journal functions
+        function createTodaysJournal() {
+            const activeRequests = prayerRequests.filter(r => !r.answered);
+            
+            if (activeRequests.length === 0) {
+                alert('Please add at least one prayer request before creating a journal entry.');
+                return;
+            }
+            
+            // Find the next request to journal about (cycling system)
+            let nextRequest = activeRequests[0]; // Default to first
+            
+            // Simple cycling: find request with oldest lastJournaled date
+            const sortedByLastJournaled = activeRequests.sort((a, b) => {
+                const dateA = a.lastJournaled ? new Date(a.lastJournaled) : new Date(0);
+                const dateB = b.lastJournaled ? new Date(b.lastJournaled) : new Date(0);
+                return dateA - dateB;
+            });
+            
+            nextRequest = sortedByLastJournaled[0];
+            
+            const entry = {
+                id: Date.now(),
+                date: new Date().toLocaleDateString(),
+                requestId: nextRequest.id,
+                requestTitle: nextRequest.title || 'Untitled Request',
+                nameIt: '',
+                scriptureAnchor: nextRequest.scriptureAnchor,
+                visualization: '',
+                declaration: '',
+                releaseAndTrust: '',
+                waitingReflections: {
+                    feelings: '',
+                    doubtsOrPeace: '',
+                    godsReminders: ''
+                },
+                testimony: ''
+            };
+            
+            // Update the request's lastJournaled date
+            nextRequest.lastJournaled = new Date().toLocaleDateString();
+            savePrayerRequests();
+            renderActiveRequestsSummary();
+            
+            journalEntries.unshift(entry);
+            saveJournalEntries();
+            renderJournalEntries();
+            
+            alert(`📔 Created journal entry for: ${nextRequest.title || 'Untitled Request'}`);
+        }
+
+        function renderJournalEntries() {
+            const container = document.getElementById('journal-entries');
+            const filteredEntries = getFilteredJournalEntries();
+            
+            if (journalEntries.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 md:py-12 text-gray-500">
+                        <div class="text-3xl md:text-4xl mb-4">📔</div>
+                        <p class="text-base md:text-lg">No journal entries yet. Complete your 6-Step Practice to create your first entry!</p>
+                        <p class="text-sm text-gray-400 mt-2">Your daily practice will automatically be saved here for review.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            if (filteredEntries.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 md:py-12 text-gray-500">
+                        <div class="text-3xl md:text-4xl mb-4">📅</div>
+                        <p class="text-base md:text-lg">No journal entries found for the selected date/period.</p>
+                        <p class="text-sm text-gray-400 mt-2">Try selecting "All Dates" or navigate to a different date.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = filteredEntries.map(entry => `
+                <div class="border border-gray-200 rounded-lg p-4 md:p-6 bg-white">
+                    <div class="flex flex-col md:flex-row justify-between items-start mb-4 gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xl md:text-2xl">${entry.type === 'practice' ? '🌟' : '📝'}</span>
+                            <div>
+                                <div class="font-semibold text-gray-800 text-sm md:text-base">${entry.title || entry.requestTitle || 'Daily Practice'}</div>
+                                <div class="text-sm text-gray-500">${entry.date}</div>
+                                ${entry.type === 'practice' ? '<div class="text-xs text-purple-600 font-medium">6-Step Practice Entry</div>' : ''}
+                            </div>
+                        </div>
+                        <button onclick="deleteJournalEntry(${entry.id})" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-sm">Delete</button>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">1. 🙏 Name It (My Desire)</label>
+                                <textarea onchange="updateJournalEntry(${entry.id}, 'nameIt', this.value)" class="w-full p-2 border border-gray-300 rounded resize-none text-sm" rows="2" placeholder="What am I asking God for today?">${entry.nameIt}</textarea>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">2. 📖 Scripture Anchor</label>
+                                <input onchange="updateJournalEntry(${entry.id}, 'scriptureAnchor', this.value)" type="text" class="w-full p-2 border border-gray-300 rounded text-sm" placeholder="Bible verse" value="${entry.scriptureAnchor}">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">3. 🌟 Visualization with Thanksgiving</label>
+                                <textarea onchange="updateJournalEntry(${entry.id}, 'visualization', this.value)" class="w-full p-2 border border-gray-300 rounded resize-none text-sm" rows="2" placeholder="Thank You Lord that...">${entry.visualization}</textarea>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">4. 🗣️ Faith Declaration</label>
+                                <textarea onchange="updateJournalEntry(${entry.id}, 'declaration', this.value)" class="w-full p-2 border border-gray-300 rounded resize-none text-sm" rows="2" placeholder="In Jesus' name, I declare...">${entry.declaration}</textarea>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">5. 🤲 Release & Trust</label>
+                            <textarea onchange="updateJournalEntry(${entry.id}, 'releaseAndTrust', this.value)" class="w-full p-2 border border-gray-300 rounded resize-none text-sm" rows="2" placeholder="Lord, I trust You with this. I release it and believe You will act.">${entry.releaseAndTrust}</textarea>
+                        </div>
+                        
+                        ${entry.waitingReflections ? `
+                            <div class="bg-blue-50 rounded-lg p-4">
+                                <label class="block text-sm font-medium text-blue-700 mb-3">6. 🕰️ Waiting Day Reflections</label>
+                                <div class="space-y-3">
+                                    <div>
+                                        <p class="text-sm text-blue-600 mb-1">How am I feeling today about this request?</p>
+                                        <textarea onchange="updateJournalReflection(${entry.id}, 'feelings', this.value)" class="w-full p-2 border border-blue-200 rounded resize-none text-sm" rows="2" placeholder="Share your honest feelings...">${entry.waitingReflections.feelings}</textarea>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-blue-600 mb-1">Did doubt, fear, or peace show up today?</p>
+                                        <textarea onchange="updateJournalReflection(${entry.id}, 'doubtsOrPeace', this.value)" class="w-full p-2 border border-blue-200 rounded resize-none text-sm" rows="2" placeholder="Reflect on your emotional state...">${entry.waitingReflections.doubtsOrPeace}</textarea>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-blue-600 mb-1">How did God remind me of His faithfulness today?</p>
+                                        <textarea onchange="updateJournalReflection(${entry.id}, 'godsReminders', this.value)" class="w-full p-2 border border-blue-200 rounded resize-none text-sm" rows="2" placeholder="Look for His signs and reminders...">${entry.waitingReflections.godsReminders}</textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        ` : ''}
+                        
+                        <div class="bg-green-50 rounded-lg p-4">
+                            <label class="block text-sm font-medium text-green-700 mb-1">7. 🎉 Testimony & Praise (when it happens!)</label>
+                            <textarea onchange="updateJournalEntry(${entry.id}, 'testimony', this.value)" class="w-full p-2 border border-green-200 rounded resize-none text-sm" rows="2" placeholder="God answered by...">${entry.testimony}</textarea>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateJournalEntry(id, field, value) {
+            const entry = journalEntries.find(e => e.id === id);
+            if (entry) {
+                entry[field] = value;
+                saveJournalEntries();
+            }
+        }
+
+        function updateJournalReflection(id, field, value) {
+            const entry = journalEntries.find(e => e.id === id);
+            if (entry && entry.waitingReflections) {
+                entry.waitingReflections[field] = value;
+                saveJournalEntries();
+            }
+        }
+
+        function deleteJournalEntry(id) {
+            if (confirm('Are you sure you want to delete this journal entry?')) {
+                journalEntries = journalEntries.filter(e => e.id !== id);
+                saveJournalEntries();
+                renderJournalEntries();
+            }
+        }
+
+        function saveJournalEntries() {
+            localStorage.setItem('journalEntries', JSON.stringify(journalEntries));
+        }
+
+        // Journal navigation functions
+        function navigateJournalDate(direction) {
+            currentJournalDate.setDate(currentJournalDate.getDate() + direction);
+            updateJournalDateDisplay();
+            renderJournalEntries();
+        }
+
+        function updateJournalDateDisplay() {
+            const dateSpan = document.getElementById('current-journal-date');
+            const today = new Date();
+            const isToday = currentJournalDate.toDateString() === today.toDateString();
+            
+            if (isToday) {
+                dateSpan.textContent = 'Today';
+            } else {
+                dateSpan.textContent = currentJournalDate.toLocaleDateString();
+            }
+        }
+
+        function filterJournalByDate(filter) {
+            journalFilter = filter;
+            if (filter === 'today') {
+                currentJournalDate = new Date();
+            }
+            updateJournalDateDisplay();
+            renderJournalEntries();
+        }
+
+        function getFilteredJournalEntries() {
+            if (journalFilter === 'all') {
+                return journalEntries;
+            }
+            
+            const today = new Date();
+            const todayStr = today.toLocaleDateString();
+            
+            return journalEntries.filter(entry => {
+                const entryDate = new Date(entry.date);
+                
+                switch (journalFilter) {
+                    case 'today':
+                        return entry.date === todayStr;
+                    case 'week':
+                        const weekStart = new Date(today);
+                        weekStart.setDate(today.getDate() - today.getDay());
+                        const weekEnd = new Date(weekStart);
+                        weekEnd.setDate(weekStart.getDate() + 6);
+                        return entryDate >= weekStart && entryDate <= weekEnd;
+                    case 'month':
+                        return entryDate.getMonth() === today.getMonth() && 
+                               entryDate.getFullYear() === today.getFullYear();
+                    default:
+                        return true;
+                }
+            });
+        }
+
+        // Initialize the app
+        init();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9873c24950ce71aa',t:'MTc1OTIzNTcxMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
